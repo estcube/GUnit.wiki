@@ -103,7 +103,7 @@ void test2() {
 }
 ```
 ### GNOT_ASSERT(not_expected, result)
-This is like `GASSERT' but inverse. The assertion passes if the values 'not_expected' and 'result' are different. This assertion only checks native types, so no arrays, structures, or memory regions can be asserted with this macro. `GNOT_ASSERT` will create a test report entry. The runtime will be also reset when calling this macro. This is why only one macro can be used per test case: otherwise, the next macro will report runtime 0.
+This is like `GASSERT` but inverse. The assertion passes if the values 'not_expected' and 'result' are different. This assertion only checks native types, so no arrays, structures, or memory regions can be asserted with this macro. `GNOT_ASSERT` will create a test report entry. The runtime will be also reset when calling this macro. This is why only one macro can be used per test case: otherwise, the next macro will report runtime 0.
 ```C
 void test1() {
     // This will not pass
