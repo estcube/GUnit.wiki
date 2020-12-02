@@ -14,7 +14,7 @@ void test1() {
 ```
 
 The following macros are available:
-### GEXECUTE(before, after, test1 [, test2, ...])
+#### GEXECUTE(before, after, test1 [, test2, ...])
 This is for executing a test suite (a collection of tests) with `before` and `after` functions. From the names, the `before` function is executed before each test, and the `after` function is executed after each test. These functions take no arguments and they return void. The following example showcases how to execute one test:
 ```C
 #include "GUnit.h"
@@ -57,7 +57,7 @@ int main() {
     while(true);
 }
 ```
-### GSIMPLE_EXECUTE(test1 [, test2, ...])
+#### GSIMPLE_EXECUTE(test1 [, test2, ...])
 This is a simpler version of GEXECUTE macro, with no option to use `before` and `after` functions. See how to use it in GEXECUTE documentation.
 ```C
 #include "GUnit.h"
