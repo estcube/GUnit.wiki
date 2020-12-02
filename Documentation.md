@@ -72,7 +72,7 @@ int main() {
     while(true);
 }
 ```
-### GEND()
+#### GEND()
 This macro has to be called at the end of the test program. This will call an end hook, which will end the GUnit testing procedure. Using GUnit macros after using `GEND()` will do nothing.
 ```C
 int main() {
@@ -87,7 +87,7 @@ int main() {
     while(true);
 }
 ```
-### GASSERT(expected, result)
+#### GASSERT(expected, result)
 A regular assertion. The assertion passes if the values for `expected` and `result` are equal. This assertion only checks native types, so no arrays, structures, or memory regions can be asserted with this macro. `GASSERT` will create a test report entry. The runtime will be also reset when calling this macro. This is why only one macro can be used per test case: otherwise, the next macro will report runtime 0.
 ```C
 void test1() {
@@ -102,7 +102,7 @@ void test2() {
     GASSERT(17, 15 + 2);
 }
 ```
-### GNOT_ASSERT(not_expected, result)
+#### GNOT_ASSERT(not_expected, result)
 This is like `GASSERT` but inverse. The assertion passes if the values 'not_expected' and 'result' are different. This assertion only checks native types, so no arrays, structures, or memory regions can be asserted with this macro. `GNOT_ASSERT` will create a test report entry. The runtime will be also reset when calling this macro. This is why only one macro can be used per test case: otherwise, the next macro will report runtime 0.
 ```C
 void test1() {
@@ -116,7 +116,7 @@ void test2() {
 }
 ```
 
-### GARRAY_ASSERT(expected, result, nr_of_elements)
+#### GARRAY_ASSERT(expected, result, nr_of_elements)
 This is an assertion for checking the equality between arrays. The assertion passes if **all** the values in both arrays have the same values. The assertion will check arrays of any type. Both 'expected' and 'result' arrays should have the same type width. Only the `nr_of_elements` amount of elements will be checked. `GARRAY_ASSERT` will create a test report entry. The runtime will be also reset when calling this macro. This is why only one macro can be used per test case: otherwise, the next macro will report runtime 0.
 ```C
 uint8_t array1[] = {0, 7, 3, 5};
@@ -138,7 +138,7 @@ void test3() {
     GARRAY_ASSERT(array1, array3, 3);
 }
 ```
-### GARRAY_NOT_ASSERT(not_expected, result, nr_of_elements)
+#### GARRAY_NOT_ASSERT(not_expected, result, nr_of_elements)
 The inverse version of `GARRAY_ASSERT`. The assertion passes if one of the values differs between the arrays. The assertion will check arrays of any type. Both 'not_expected' and 'result' arrays should have the same type width. Only the `nr_of_elements` amount of elements will be checked. `GARRAY_NOT_ASSERT` will create a test report entry. The runtime will be also reset when calling this macro. This is why only one macro can be used per test case: otherwise, the next macro will report runtime 0.
 ```C
 uint8_t array1[] = {0, 7, 3, 5};
@@ -155,7 +155,7 @@ void test2() {
     GARRAY_ASSERT(array1, array2, 4);
 }
 ```
-### GSTRUCT_ASSERT(expected, result)
+#### GSTRUCT_ASSERT(expected, result)
 This is an assertion for checking the equality between C structs. The assertion passes if all the fields in both of the structs are the same. Both 'expected' and 'result' structs should have the same type width. Any kind of struct can be asserted including bitfields, packed structs, etc. Unions can be asserted with this macro as well. `GSTRUCT_ASSERT` will create a test report entry. The runtime will be also reset when calling this macro. This is why only one macro can be used per test case: otherwise, the next macro will report runtime 0.
 ```C
 typedef struct {
@@ -179,7 +179,7 @@ void test2() {
     GSTRUCT_ASSERT(struct1, struct2);
 }
 ```
-### GSTRUCT_NOT_ASSERT(not_expected, result)
+#### GSTRUCT_NOT_ASSERT(not_expected, result)
 This is the inverse of `GSTRUCT_ASSERT`. The assertion passes if at least one field differs between the structs. Both 'not_expected' and 'result' structs should have the same type width. Any kind of struct can be asserted including bitfields, packed structs, etc. Unions can be asserted with this macro as well. `GSTRUCT_NOT_ASSERT` will create a test report entry. The runtime will be also reset when calling this macro. This is why only one macro can be used per test case: otherwise, the next macro will report runtime 0.
 ```C
 typedef struct {
