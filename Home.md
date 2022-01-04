@@ -1,3 +1,10 @@
+# The setup
+There are three steps to the setup:
+1. [Using GUnit macros in your test](https://github.com/estcube/GUnit/wiki/Documentation#using-gunit-macros-in-your-test "Using GUnit macros in your test")
+2. [Setting up a GDB server](https://github.com/estcube/GUnit/wiki/Documentation#setting-up-a-gdb-server "Setting up a GDB server")
+3. [Using GUnit Python functions to execute the tests](https://github.com/estcube/GUnit/wiki/Documentation#using-gunit-python-functions-to-execute-the-tests "Using GUnit Python functions to execute the tests")
+4. (Optional) [Using GUnit command line tools to execute the tests](https://github.com/estcube/GUnit/wiki/Documentation#using-command-line-tools "Using command-line tools")
+
 ## Setting up a GDB server
 This is not handled by GUnit. The server has to be set up by the user. GUnit will act as a client.
 
