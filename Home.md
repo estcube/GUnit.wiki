@@ -7,6 +7,98 @@ There are three steps to the setup:
 
 ## Using GUnit affirmations
 
+TODO
+
+Here is an example:
+```cpp
+#include "GUnit.hpp"
+
+gunit::test t1(
+  "test1",                  // Name of the test case
+  [](){                     // Lambda expression
+    gunit::affirm(20) > 10; // The test case to check
+  }
+);
+
+gunit::test t2("test2", [](){
+  gunit::affirm(10) > 20;
+  gunit::affirm(11) > 20;
+});
+
+gunit::test t3("test3", [](){
+  std::list l1 = std::list<int>();
+  l1.push_back(10);
+  l1.push_back(12);
+  l1.push_back(14);
+
+  std::list l2 = std::list<int>();
+  l2.push_back(10);
+  l2.push_back(12);
+  l2.push_back(14);
+
+  gunit::affirm(l1) == l2;
+});
+
+gunit::test t4("test4", [](){
+  std::list l1 = std::list<int>();
+  l1.push_back(10);
+  l1.push_back(12);
+  l1.push_back(14);
+
+  std::list l2 = std::list<int>();
+  l2.push_back(10);
+  l2.push_back(22);
+  l2.push_back(34);
+
+  gunit::affirm(l1) == l2;
+});
+
+gunit::test t5("test5", [](){
+  struct a {
+    int b;
+    char c;
+    char d;
+    char e;
+    char f;
+  };
+
+  struct a one(10, 'a', 'e', 'i', 'o');
+  struct a two(10, 'a', 'e', 'i', 'o');
+
+  gunit::affirm(one) == two;
+});
+
+gunit::test t6("test6", [](){
+  struct a {
+    int b;
+    char c;
+    char d;
+    char e;
+    char f;
+  };
+
+  struct a one(10, 'a', 'e', 'i', 'o');
+  struct a two(22, 'x', 'e', 'o', 'm');
+
+  gunit::affirm(one) == two;
+});
+
+gunit::test t7("test7", [](){
+  gunit::affirm(10) > 5;
+  gunit::affirm(10) >= 10;
+  gunit::affirm(10) <= 10;
+  gunit::affirm(10) <= 15;
+  gunit::affirm(1.0) == 1.0;
+  gunit::affirm(2.0) != 1.0;
+});
+
+int main() {
+  gunit::suite::run(); // The test are added into the global test list on creation of the test struct
+  gunit::end();        // Signal the end of the unit test
+  while(1);
+}
+```
+
 ## Setting up a GDB server
 This is not handled by GUnit. The server has to be set up by the user. GUnit will act as a client.
 
