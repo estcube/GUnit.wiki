@@ -20,7 +20,7 @@ The `gunit::test` object's constructor needs two arguments: the name of the test
 
 The test logic uses GUnit affirmations. The affirmation consists of the object `x + y`, the relation `==`, and subject `22`. The object and subject can be any of any type, but those types have to be convertible to each other. The relation can be any of the comparison operators that are supported in C++ (except `<=>`). The affirmation will use the most suitable algorithm for comparing two objects.
 
-Sometimes it is unclear how to compare two objects because the objects might not include all the necessary information. For example, comparing two arrays requires knowledge of the length of the array. In this case, the length must be given to the affirmation:
+Often it is unclear how to compare two objects because the objects might not include all the necessary information. For example, comparing two arrays requires knowledge of the length of the array. In this case, the length must be given to the affirmation:
 ```cpp
 gunit::test testobj("Test name", [](){
   int array1[] = {3, 2, 1};
@@ -31,11 +31,43 @@ gunit::test testobj("Test name", [](){
 });
 ```
 
-One test can have multiple affirmations in it. When an affirmation fails, the code that follows it will not be executed and the test will be exited immediately.
+One test can have multiple affirmations in it. When an affirmation fails, the code that follows it will not be executed and the test will be exited immediately. The GUnit will report the failure in the test report.
+```cpp
+gunit::test testobj("Test name", [](){
+  int x = 10;
+  int y = 12;
+  gunit::affirm(x + y) == 23; // Test will fail ..
 
+  // .. therefore this code will no be executed
+  int z = 2;
+  gunit::affirm(y + z) == 4;
+});
+```
 
+Sometimes it is useful to fail deliberately. One way would be to create an affirmation that will always be wrong. But GUnit offers another function that also takes in the reason for the failure as the argument.
+```cpp
+gunit::test failtest("Alwasy fail", [](){
+   gunit::fail("This test fails no matter what!");
+});
+```
 
-Here is an example:
+### The suite
+All the tests defined in the same file will be in a single suite which will be named after the file. To have multiple suites, defined tests in different source files. The suite is wrapped up by the call to `gunit::suite::run`. It takes three arguments: the function to be executed before each unit test, the function the be executed after each successful unit test, and the function to be executed after each failed test. Usually, the last two arguments are the same.
+```cpp
+void before() {
+  // do some setup
+}
+
+void after() {
+  // do some deinitialization
+}
+
+int main() {
+  gunit::suite::run(before, after, after);
+}
+```
+
+Here is an example of a test suite:
 ```cpp
 #include "GUnit.hpp"
 
