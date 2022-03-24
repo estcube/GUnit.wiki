@@ -37,7 +37,7 @@ gunit::test testobj("Test name", [](){
   int y = 12;
   gunit::affirm(x + y) == 23; // Test will fail ..
 
-  // .. therefore this code will no be executed
+  // .. therefore this code will not be executed
   int z = 2;
   gunit::affirm(y + z) == 4;
 });
