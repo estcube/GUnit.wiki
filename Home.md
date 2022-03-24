@@ -51,7 +51,8 @@ gunit::test failtest("Alwasy fail", [](){
 ```
 
 ### The suite
-All the tests defined in the same file will be in a single suite which will be named after the file. To have multiple suites, defined tests in different source files. The suite is wrapped up by the call to `gunit::suite::run`. It takes three arguments: the function to be executed before each unit test, the function the be executed after each successful unit test, and the function to be executed after each failed test. Usually, the last two arguments are the same.
+All the tests defined in the same file will be in a single suite which will be named after the file. To have multiple suites, defined tests in different source files. The suite is wrapped up by the call to `gunit::suite::run`. It takes three arguments: the function to be executed before each unit test, the function the be executed after each successful unit test, and the function to be executed after each failed test. Usually, the last two arguments are the same. The `gunit::end` has to be called after all the suites have executed their tests. This will signal the GUnit to end its `gdb` phase.
+
 ```cpp
 void before() {
   // do some setup
@@ -63,6 +64,8 @@ void after() {
 
 int main() {
   gunit::suite::run(before, after, after);
+  gunit::end();
+  return 0;
 }
 ```
 
