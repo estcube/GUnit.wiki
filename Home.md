@@ -3,7 +3,6 @@ There are three steps to the setup:
 1. [Using GUnit affirmations](https://github.com/estcube/GUnit/wiki/Documentation#using-gunit-macros-in-your-test "Using GUnit affirmations")
 2. [Setting up a GDB server](https://github.com/estcube/GUnit/wiki/Documentation#setting-up-a-gdb-server "Setting up a GDB server")
 3. [Using GUnit Python functions to execute the tests](https://github.com/estcube/GUnit/wiki/Documentation#using-gunit-python-functions-to-execute-the-tests "Using GUnit Python functions to execute the tests")
-4. (Optional) [Using GUnit command line tools to execute the tests](https://github.com/estcube/GUnit/wiki/Documentation#using-command-line-tools "Using command-line tools")
 
 ## Using GUnit affirmations
 
