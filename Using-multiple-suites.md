@@ -80,7 +80,9 @@ int main() {
 Now the only thing left to do is to define MAIN_UNIT for the main unit test and leave it undefined for others. This will mean that the `main` is only in the main unit test and there is only a single call to `gunit::end`. Notice that the sub-tests and the main unit test are very similar? This is because this solution is recursive. The same logic can be used to make `suites12` a sub-test in a bigger bundle of unit tests.
 
 ## Cascade
-GUnit offers functionality to automatically determine the sub-tests of the main unit test. The command `gunit-cascade` takes the main unit test as the argument and returns all the sub-tests (with relative paths to the unit tests). It uses information inside the unit tests:
+GUnit offers functionality to automatically determine the sub-tests of the main unit test. The command `gunit-cascade` takes the main unit test as the argument and returns all the sub-tests. It uses information inside the unit tests. The user has to note the path to the other unit test in comment starting with `//#` and put the path in square brackets. The path can be relative or absolute. Here is an example (note that the second suite is in the parent directory):
 ```cpp
-
+// Declare external functions
+void suite1(bool fail=false, std::string *fail_reason=nullptr); //# From path [suite1.cpp]
+void suite2(bool fail=false, std::string *fail_reason=nullptr); //# This unit test is in [../suite2.cpp]
 ```
