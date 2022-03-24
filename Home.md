@@ -189,4 +189,4 @@ This function will convert the raw test report into JUnit report. JUnit is stand
 
 ### Miscellaneous
 #### GUnit.get_header(build_dir='.')
-This will generate `GUnit.h`.
+This will generate `GUnit.hpp`.
