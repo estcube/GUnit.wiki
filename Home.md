@@ -7,7 +7,33 @@ There are three steps to the setup:
 
 ## Using GUnit affirmations
 
-TODO
+GUnit organizes tests into suites, one suite per file. Tests are encapsulated in `gunit::test` objects. Here is an example of a test
+
+```cpp
+gunit::test testobj("Test name", [](){
+  int x = 10;
+  int y = 12;
+  gunit::affirm(x + y) == 22; // Test will succeed
+});
+```
+The `gunit::test` object's constructor needs two arguments: the name of the test, and the lambda function that has the test logic in it. There is also a third argument `key` which will be explained later.
+
+The test logic uses GUnit affirmations. The affirmation consists of the object `x + y`, the relation `==`, and subject `22`. The object and subject can be any of any type, but those types have to be convertible to each other. The relation can be any of the comparison operators that are supported in C++ (except `<=>`). The affirmation will use the most suitable algorithm for comparing two objects.
+
+Sometimes it is unclear how to compare two objects because the objects might not include all the necessary information. For example, comparing two arrays requires knowledge of the length of the array. In this case, the length must be given to the affirmation:
+```cpp
+gunit::test testobj("Test name", [](){
+  int array1[] = {3, 2, 1};
+  int array2[] = {3, 4, 5};
+
+  // If length is not given, the affirmation will compare pointers
+  gunit::affirm(array1, 3) != array2;
+});
+```
+
+One test can have multiple affirmations in it. When an affirmation fails, the code that follows it will not be executed and the test will be exited immediately.
+
+
 
 Here is an example:
 ```cpp
@@ -130,44 +156,3 @@ This function will convert the raw test report into JUnit report. JUnit is stand
 ### Miscellaneous
 #### GUnit.get_header(build_dir='.')
 This will generate `GUnit.h`.
-
-## Using command-line tools
-GUnit offers three commands:
-#### `gunit-header [-h] PATH`
-<pre>
-Generate the GUnit header.
-
-positional arguments:
-  PATH        The path where the output will be generated
-
-optional arguments:
-  -h, --help  show this help message and exit
-</pre>
-#### `gunit-openocd [-h] [-d DESTINATION] [-g GDB] URL BIN`
-<pre>
-Execute GUnit tests using a client for OpenOCD GDB server.
-
-positional arguments:
-  URL                   Address to the OpenOCD GDB server
-  BIN                   Path to the binary of GUnit test suite
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -d DESTINATION, --destination DESTINATION
-                        The path where the output will be generated
-  -g GDB, --gdb GDB     GDB client used by GUnit
-</pre>
-
-#### `gunit-gdbserver [-h] [-d DESTINATION] URL BIN`
-<pre>
-Execute GUnit tests using a client for gdbserver GDB server.
-
-positional arguments:
-  URL                   Address to the gdbserver GDB server
-  BIN                   Path to the binary of GUnit test suite
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -d DESTINATION, --destination DESTINATION
-                        The path where the output will be generated
-</pre>
